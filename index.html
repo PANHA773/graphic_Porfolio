@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graphic Designer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: #0d0d0d;
+      overscroll-behavior: none;
+    }
+
+    body {
+      background-color: #0d0d0d;
+      color: #ffffff;
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    canvas#canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle floating graphic design tool icons with scroll parallax */
+    .floating-tools {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .float-badge {
+      position: absolute;
+      width: clamp(46px, 5vw, 76px);
+      height: clamp(46px, 5vw, 76px);
+      opacity: 0.72;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+      will-change: transform;
+    }
+
+    .float-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .float-ps  { top: 18%; left: 5%;   transform: rotate(-14deg); }
+    .float-ai  { top: 24%; right: 6%;  transform: rotate(12deg); }
+    .float-id  { top: 58%; right: 8%;  transform: rotate(-10deg); }
+    .float-fig { bottom: 20%; left: 6%; transform: rotate(9deg); }
+    .float-ae  { top: 44%; left: 3%;   transform: rotate(16deg); opacity: 0.55; }
+    .float-can { bottom: 26%; right: 5%; transform: rotate(-12deg); opacity: 0.6; }
+
+    /* Gradient text utility (uses drop-shadow so shadow never bleeds through transparent fill) */
+    .grad-text {
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.55));
+    }
+
+    main.sections {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    /* Section 1: Intro tagline + Hero headline */
+    .section-hero {
+      min-height: 145vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: clamp(32px, 6vh, 64px) clamp(20px, 5vw, 64px) 0;
+      text-align: center;
+    }
+
+    .intro-copy {
+      font-size: clamp(0.85rem, 1.35vw, 1.25rem);
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.48;
+      letter-spacing: 0.015em;
+      background-image: linear-gradient(90deg, #e2e8f0 0%, #ffffff 38%, #6ee7b7 72%, #7dd3fc 100%);
+      margin-bottom: clamp(20px, 4vh, 44px);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38em;
+      font-size: clamp(1.15rem, 2.3vw, 2.1rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: clamp(4px, 1vh, 12px);
+    }
+
+    .hero-kicker .kicker-grad {
+      background-image: linear-gradient(180deg, #ffffff 10%, #cbd5e1 100%);
+    }
+
+    .hero-kicker .highlight-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #10b981 0%, #22c55e 52%, #06b6d4 100%);
+      color: #ffffff;
+      padding: 0.08em 0.38em 0.12em;
+      font-weight: 700;
+      line-height: 1.05;
+      border-radius: 4px;
+      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.38);
+    }
+
+    .hero-kicker .graphic-word {
+      letter-spacing: 0.05em;
+      background-image: linear-gradient(90deg, #ffffff 0%, #a7f3d0 55%, #38bdf8 100%);
+    }
+
+    .hero-title-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-start;
+      justify-content: center;
+      line-height: 0.86;
+    }
+
+    .hero-title {
+      font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+      font-size: clamp(5.2rem, 15.5vw, 14.5rem);
+      font-weight: 700;
+      letter-spacing: 0.025em;
+      line-height: 0.85;
+      background-image: linear-gradient(
+        180deg,
+        #ffffff 12%,
+        #e0f2fe 46%,
+        #34d399 76%,
+        rgba(56, 189, 248, 0.35) 100%
+      );
+      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.5));
+      user-select: none;
+    }
+
+    .hero-question {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(1.8rem, 4.4vw, 4.1rem);
+      font-weight: 700;
+      font-style: italic;
+      margin-left: 0.08em;
+      margin-top: 0.12em;
+      transform: rotate(10deg);
+      background-image: linear-gradient(160deg, #ffffff 0%, #34d399 55%, #38bdf8 100%);
+      user-select: none;
+    }
+
+    /* Section 2: Digital Services + Graphic Design Tools */
+    .section-services {
+      min-height: 175vh;
+      display: flex;
+      align-items: center;
+      padding: 12vh clamp(24px, 7vw, 110px);
+    }
+
+    .services-block {
+      max-width: 540px;
+      text-align: left;
+    }
+
+    .services-heading-main {
+      font-size: clamp(1.55rem, 2.6vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      text-transform: uppercase;
+      background-image: linear-gradient(90deg, #ffffff 0%, #6ee7b7 55%, #38bdf8 100%);
+    }
+
+    .services-heading-sub {
+      font-size: clamp(1.05rem, 1.65vw, 1.5rem);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+      text-transform: uppercase;
+      background-image: linear-gradient(90deg, #e2e8f0 0%, #7dd3fc 70%, #a78bfa 100%);
+      margin-bottom: clamp(18px, 3vh, 28px);
+    }
+
+    .services-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4px, 0.75vh, 8px);
+      margin-bottom: clamp(24px, 4vh, 38px);
+    }
+
+    .services-list li {
+      font-size: clamp(0.95rem, 1.35vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: 0.055em;
+      line-height: 1.38;
+      text-transform: uppercase;
+      background-image: linear-gradient(90deg, #ffffff 0%, #e2e8f0 60%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65));
+      transition: transform 0.25s ease;
+    }
+
+    .services-list li:last-child {
+      font-weight: 700;
+      background-image: linear-gradient(90deg, #34d399 0%, #38bdf8 52%, #c084fc 100%);
+    }
+
+    /* Graphic Design Tool Icons Showcase */
+    .tools-heading {
+      font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background-image: linear-gradient(90deg, #34d399 0%, #38bdf8 55%, #c084fc 100%);
+      margin-bottom: 14px;
+    }
+
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 480px;
+    }
+
+    .tool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px 7px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(13, 13, 13, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .tool-chip:hover {
+      transform: translateY(-2px);
+      border-color: rgba(110, 231, 183, 0.55);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.2);
+    }
+
+    .tool-chip svg {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .tool-chip span {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background-image: linear-gradient(90deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+
+    /* Section 3: Closing CTA + Bottom Contact Pill */
+    .section-contact {
+      min-height: 160vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 clamp(20px, 6vw, 88px) clamp(24px, 4.5vh, 48px);
+      gap: clamp(20px, 3.2vh, 34px);
+    }
+
+    .cta-copy {
+      align-self: flex-end;
+      max-width: 560px;
+      text-align: right;
+      font-size: clamp(0.95rem, 1.45vw, 1.35rem);
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.45;
+      background-image: linear-gradient(90deg, #f8fafc 0%, #a7f3d0 50%, #7dd3fc 100%);
+    }
+
+    .contact-pill {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      border: 1.5px solid transparent;
+      border-radius: 9999px;
+      padding: clamp(10px, 1.4vh, 15px) clamp(18px, 3vw, 36px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      background:
+        linear-gradient(rgba(13, 13, 13, 0.56), rgba(13, 13, 13, 0.56)) padding-box,
+        linear-gradient(90deg, rgba(52, 211, 153, 0.8), rgba(56, 189, 248, 0.85), rgba(192, 132, 252, 0.8)) border-box;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: clamp(0.72rem, 0.98vw, 0.95rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-1px);
+      opacity: 0.88;
+    }
+
+    .contact-label {
+      background-image: linear-gradient(90deg, #ffffff 0%, #bae6fd 65%, #a7f3d0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .contact-icon {
+      width: clamp(22px, 2vw, 28px);
+      height: clamp(22px, 2vw, 28px);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Smooth scroll reveal for sections 2 & 3 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .contact-pill {
+        border-radius: 24px;
+        justify-content: center;
+      }
+
+      .float-badge {
+        width: 40px;
+        height: 40px;
+        opacity: 0.45;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section-services {
+        align-items: flex-end;
+        padding-bottom: 14vh;
+      }
+
+      .cta-copy {
+        text-align: left;
+        align-self: flex-start;
+      }
+
+      .contact-pill {
+        justify-content: flex-start;
+        padding: 14px 18px;
+      }
+
+      .floating-tools {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <!-- Subtle parallax floating graphic design tool badges -->
+  <div class="floating-tools" aria-hidden="true">
+    <div class="float-badge float-ps" data-speed="-45" data-rot="-14">
+      <svg viewBox="0 0 64 64">
+        <rect x="2" y="2" width="60" height="60" rx="13" fill="#001E36" stroke="#31A8FF" stroke-width="2" />
+        <text x="32" y="42" text-anchor="middle" fill="#31A8FF" font-family="Montserrat, sans-serif" font-weight="800" font-size="28">Ps</text>
+      </svg>
+    </div>
+    <div class="float-badge float-ai" data-speed="55" data-rot="12">
+      <svg viewBox="0 0 64 64">
+        <rect x="2" y="2" width="60" height="60" rx="13" fill="#330000" stroke="#FF9A00" stroke-width="2" />
+        <text x="32" y="42" text-anchor="middle" fill="#FF9A00" font-family="Montserrat, sans-serif" font-weight="800" font-size="28">Ai</text>
+      </svg>
+    </div>
+    <div class="float-badge float-id" data-speed="-55" data-rot="-10">
+      <svg viewBox="0 0 64 64">
+        <rect x="2" y="2" width="60" height="60" rx="13" fill="#49021F" stroke="#FF3366" stroke-width="2" />
+        <text x="32" y="42" text-anchor="middle" fill="#FF3366" font-family="Montserrat, sans-serif" font-weight="800" font-size="28">Id</text>
+      </svg>
+    </div>
+    <div class="float-badge float-ae" data-speed="40" data-rot="16">
+      <svg viewBox="0 0 64 64">
+        <rect x="2" y="2" width="60" height="60" rx="13" fill="#00005B" stroke="#9999FF" stroke-width="2" />
+        <text x="32" y="42" text-anchor="middle" fill="#9999FF" font-family="Montserrat, sans-serif" font-weight="800" font-size="27">Ae</text>
+      </svg>
+    </div>
+    <div class="float-badge float-fig" data-speed="-35" data-rot="9">
+      <svg viewBox="0 0 64 64">
+        <rect x="2" y="2" width="60" height="60" rx="13" fill="#18181B" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+        <path d="M24 14h8v12h-8a6 6 0 0 1 0-12z" fill="#F24E1E" />
+        <path d="M32 14h8a6 6 0 0 1 0 12h-8V14z" fill="#FF7262" />
+        <path d="M24 26h8v12h-8a6 6 0 0 1 0-12z" fill="#A259FF" />
+        <circle cx="38" cy="32" r="6" fill="#1ABCFE" />
+        <path d="M24 38h8v6a6 6 0 0 1-12 0 6 6 0 0 1 4-6z" fill="#0ACF83" />
+      </svg>
+    </div>
+    <div class="float-badge float-can" data-speed="48" data-rot="-12">
+      <svg viewBox="0 0 64 64">
+        <defs>
+          <linearGradient id="floatCanGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00C4CC" />
+            <stop offset="100%" stop-color="#7D2AE8" />
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="29" fill="url(#floatCanGrad)" />
+        <path d="M40.5 39.2c-2.2 2.4-5.2 3.8-8.6 3.8-6.4 0-11.2-4.8-11.2-11.1 0-6.5 4.9-11.3 11.4-11.3 3.4 0 6.3 1.3 8.3 3.5l-3.2 3.2c-1.3-1.4-3-2.2-5.1-2.2-3.9 0-6.7 2.9-6.7 6.8 0 3.8 2.8 6.7 6.6 6.7 2.2 0 4-.9 5.3-2.4l3.2 3z" fill="#ffffff" />
+      </svg>
+    </div>
+  </div>
+
+  <main class="sections">
+    <section class="section-hero">
+      <p class="intro-copy grad-text">
+        Open for any kind of Digital Graphic Design Commision.<br />
+        Let's collaborate!.Dm me to inquire.
+      </p>
+
+      <div class="hero-kicker">
+        <span class="kicker-grad grad-text">Do you</span>
+        <span class="highlight-pill">need a</span>
+        <span class="graphic-word grad-text">GRAPHIC</span>
+      </div>
+
+      <div class="hero-title-wrap">
+        <h1 class="hero-title grad-text">DESIGNER</h1>
+        <span class="hero-question grad-text" aria-hidden="true">?</span>
+      </div>
+    </section>
+
+    <section class="section-services">
+      <div class="services-block reveal">
+        <h2 class="services-heading-main grad-text">MY DIGITAL</h2>
+        <p class="services-heading-sub grad-text">SERVICES INCLUDE</p>
+        <ul class="services-list">
+          <li>LOGO</li>
+          <li>FLYERS</li>
+          <li>BROCHURE</li>
+          <li>BANNER</li>
+          <li>POSTER DESIGN</li>
+          <li>SOCIAL MEDIA POST</li>
+          <li>BUSINESS CARD DESIGN</li>
+          <li>PACKAGING DESIGN</li>
+          <li>AND MORE!</li>
+        </ul>
+
+        <p class="tools-heading grad-text">GRAPHIC DESIGN TOOLS</p>
+        <div class="tools-grid" aria-label="Graphic Design Tools">
+          <!-- Adobe Photoshop -->
+          <div class="tool-chip">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#001E36" stroke="#31A8FF" stroke-width="1.2" />
+              <text x="16" y="21.5" text-anchor="middle" fill="#31A8FF" font-family="Montserrat, sans-serif" font-weight="800" font-size="14">Ps</text>
+            </svg>
+            <span>Photoshop</span>
+          </div>
+
+          <!-- Adobe Illustrator -->
+          <div class="tool-chip">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#330000" stroke="#FF9A00" stroke-width="1.2" />
+              <text x="16" y="21.5" text-anchor="middle" fill="#FF9A00" font-family="Montserrat, sans-serif" font-weight="800" font-size="14">Ai</text>
+            </svg>
+            <span>Illustrator</span>
+          </div>
+
+          <!-- Adobe InDesign -->
+          <div class="tool-chip">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#49021F" stroke="#FF3366" stroke-width="1.2" />
+              <text x="16" y="21.5" text-anchor="middle" fill="#FF3366" font-family="Montserrat, sans-serif" font-weight="800" font-size="14">Id</text>
+            </svg>
+            <span>InDesign</span>
+          </div>
+
+          <!-- Adobe Lightroom -->
+          <div class="tool-chip">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#001E36" stroke="#31A8FF" stroke-width="1.2" />
+              <text x="16" y="21.5" text-anchor="middle" fill="#31A8FF" font-family="Montserrat, sans-serif" font-weight="800" font-size="14">Lr</text>
+            </svg>
+            <span>Lightroom</span>
+          </div>
+
+          <!-- Adobe After Effects -->
+          <div class="tool-chip">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#00005B" stroke="#9999FF" stroke-width="1.2" />
+              <text x="16" y="21.5" text-anchor="middle" fill="#9999FF" font-family="Montserrat, sans-serif" font-weight="800" font-size="13.5">Ae</text>
+            </svg>
+            <span>After Effects</span>
+          </div>
+
+          <!-- Adobe Premiere Pro -->
+          <div class="tool-chip">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#00005B" stroke="#EA77FF" stroke-width="1.2" />
+              <text x="16" y="21.5" text-anchor="middle" fill="#EA77FF" font-family="Montserrat, sans-serif" font-weight="800" font-size="14">Pr</text>
+            </svg>
+            <span>Premiere Pro</span>
+          </div>
+
+          <!-- Figma -->
+          <div class="tool-chip">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#18181B" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" />
+              <path d="M12 7h4v6h-4a3 3 0 0 1 0-6z" fill="#F24E1E" />
+              <path d="M16 7h4a3 3 0 0 1 0 6h-4V7z" fill="#FF7262" />
+              <path d="M12 13h4v6h-4a3 3 0 0 1 0-6z" fill="#A259FF" />
+              <circle cx="19" cy="16" r="3" fill="#1ABCFE" />
+              <path d="M12 19h4v3a3 3 0 0 1-6 0 3 3 0 0 1 2-3z" fill="#0ACF83" />
+            </svg>
+            <span>Figma</span>
+          </div>
+
+          <!-- Canva -->
+          <div class="tool-chip">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <defs>
+                <linearGradient id="canvaGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#00C4CC" />
+                  <stop offset="100%" stop-color="#7D2AE8" />
+                </linearGradient>
+              </defs>
+              <circle cx="16" cy="16" r="15" fill="url(#canvaGrad)" />
+              <path d="M20.4 19.6c-1.1 1.2-2.6 1.9-4.3 1.9-3.2 0-5.6-2.4-5.6-5.5 0-3.3 2.4-5.7 5.7-5.7 1.7 0 3.2.7 4.2 1.8l-1.6 1.6c-.7-.7-1.5-1.1-2.6-1.1-2 0-3.4 1.5-3.4 3.4 0 1.9 1.4 3.3 3.3 3.3 1.1 0 2-.5 2.7-1.2l1.6 1.5z" fill="#ffffff" />
+            </svg>
+            <span>Canva</span>
+          </div>
+
+          <!-- CorelDRAW -->
+          <div class="tool-chip">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#0B3B1E" stroke="#22C55E" stroke-width="1.2" />
+              <path d="M16 6l6 10-4 9h-4l-4-9 6-10z" fill="#22C55E" />
+              <circle cx="16" cy="15" r="2" fill="#0B3B1E" />
+              <line x1="16" y1="6" x2="16" y2="13" stroke="#0B3B1E" stroke-width="1.3" />
+            </svg>
+            <span>CorelDRAW</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-contact">
+      <p class="cta-copy grad-text reveal">
+        Looking for high-quality and creative<br />
+        visuals for your brand? I'm now accepting<br />
+        new design projects!
+      </p>
+
+      <nav class="contact-pill reveal" aria-label="Contact links">
+        <a class="contact-item" href="https://t.me/RMONDPSCL1" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="iconGrad1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#38bdf8" />
+                </linearGradient>
+              </defs>
+              <circle cx="12" cy="12" r="11" fill="url(#iconGrad1)" />
+              <path d="M16.9 7.6L6.4 11.7c-.7.3-.7.7-.1.9l2.7.8 6.2-3.9c.3-.2.6-.1.3.1l-5 4.5-.2 2.8c.3 0 .4-.1.6-.3l1.3-1.3 2.7 2c.5.3.9.1 1-.5l1.8-8.5c.2-.7-.3-1-.8-.7z" fill="#0d0d0d" />
+            </svg>
+          </span>
+          <span class="contact-label">@RMONDPSCL1</span>
+        </a>
+
+        <a class="contact-item" href="https://instagram.com/RMONDIEE" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="iconGrad2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#f472b6" />
+                </linearGradient>
+              </defs>
+              <circle cx="12" cy="12" r="11" fill="url(#iconGrad2)" />
+              <rect x="7" y="7" width="10" height="10" rx="2.8" stroke="#0d0d0d" stroke-width="1.6" />
+              <circle cx="12" cy="12" r="2.3" stroke="#0d0d0d" stroke-width="1.6" />
+              <circle cx="15.1" cy="8.9" r="0.75" fill="#0d0d0d" />
+            </svg>
+          </span>
+          <span class="contact-label">@RMONDIEE</span>
+        </a>
+
+        <a class="contact-item" href="mailto:pascualraymond489@gmail.com">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="iconGrad3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#34d399" />
+                </linearGradient>
+              </defs>
+              <circle cx="12" cy="12" r="11" fill="url(#iconGrad3)" />
+              <rect x="6.5" y="8" width="11" height="8" rx="1.4" stroke="#0d0d0d" stroke-width="1.5" />
+              <path d="M7 8.8l5 3.8 5-3.8" stroke="#0d0d0d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="contact-label">PASCUALRAYMOND489@GMAIL.COM</span>
+        </a>
+
+        <a class="contact-item" href="tel:09636009310">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="iconGrad4" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#34d399" />
+                  <stop offset="100%" stop-color="#38bdf8" />
+                </linearGradient>
+              </defs>
+              <circle cx="12" cy="12" r="10.2" stroke="url(#iconGrad4)" stroke-width="1.6" />
+              <path d="M9.6 8.1c-.3-.4-.8-.4-1.1-.1l-.9.9c-.4.4-.5 1-.3 1.5.9 2.2 2.6 3.9 4.8 4.8.5.2 1.1.1 1.5-.3l.9-.9c.3-.3.3-.8-.1-1.1l-1.3-1c-.3-.2-.8-.2-1 .1l-.4.4c-.9-.5-1.6-1.2-2.1-2.1l.4-.4c.3-.2.3-.7.1-1l-.5-.8z" stroke="url(#iconGrad4)" stroke-width="1.4" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="contact-label">0963 600 9310</span>
+        </a>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const FRAME_COUNT = 238;
+      const DAMPING = 10;
+      const CONCURRENCY = 10;
+
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const floatBadges = Array.from(document.querySelectorAll(".float-badge"));
+
+      const frames = new Array(FRAME_COUNT);
+      const loaded = new Array(FRAME_COUNT).fill(false);
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let lastDrawnIndex = -1;
+      let lastTimestamp = performance.now();
+      let viewportWidth = 0;
+      let viewportHeight = 0;
+
+      function framePath(index) {
+        const num = String(index + 1).padStart(3, "0");
+        return `frames/ezgif-frame-${num}.jpg`;
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewportWidth = window.innerWidth;
+        viewportHeight = window.innerHeight;
+        canvas.width = Math.round(viewportWidth * dpr);
+        canvas.height = Math.round(viewportHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        lastDrawnIndex = -1;
+      }
+
+      function getScrollProgress() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 0) return 0;
+        return Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      }
+
+      function findNearestLoaded(targetIndex) {
+        if (loaded[targetIndex]) return targetIndex;
+        for (let offset = 1; offset < FRAME_COUNT; offset++) {
+          const prev = targetIndex - offset;
+          if (prev >= 0 && loaded[prev]) return prev;
+          const next = targetIndex + offset;
+          if (next < FRAME_COUNT && loaded[next]) return next;
+        }
+        return -1;
+      }
+
+      function drawFrame(index) {
+        const img = frames[index];
+        if (!img) return;
+
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        if (!iw || !ih) return;
+
+        const vw = viewportWidth;
+        const vh = viewportHeight;
+        const viewRatio = vw / vh;
+        const imgRatio = iw / ih;
+
+        const scale = viewRatio <= imgRatio
+          ? Math.max(vw / iw, vh / ih)
+          : Math.min(vw / iw, vh / ih);
+
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const dx = (vw - dw) * 0.5;
+        const dy = (vh - dh) * 0.5;
+
+        ctx.fillStyle = "#0d0d0d";
+        ctx.fillRect(0, 0, vw, vh);
+        ctx.drawImage(img, dx, dy, dw, dh);
+      }
+
+      function updateFloatingBadges(progress) {
+        for (const el of floatBadges) {
+          const speed = Number(el.dataset.speed || 0);
+          const baseRot = Number(el.dataset.rot || 0);
+          const yOffset = (progress - 0.5) * speed * 2;
+          const rotOffset = (progress - 0.5) * 14;
+          el.style.transform = `translate3d(0, ${yOffset.toFixed(2)}px, 0) rotate(${(baseRot + rotOffset).toFixed(2)}deg)`;
+        }
+      }
+
+      function loadFrame(index) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.decoding = "async";
+          img.src = framePath(index);
+
+          const markReady = () => {
+            frames[index] = img;
+            loaded[index] = true;
+            if (lastDrawnIndex === -1) {
+              const targetIdx = Math.round(currentProgress * (FRAME_COUNT - 1));
+              const nearest = findNearestLoaded(targetIdx);
+              if (nearest !== -1) {
+                drawFrame(nearest);
+                lastDrawnIndex = nearest;
+              }
+            }
+            resolve();
+          };
+
+          img.onload = () => {
+            if (typeof img.decode === "function") {
+              img.decode().then(markReady).catch(markReady);
+            } else {
+              markReady();
+            }
+          };
+          img.onerror = () => resolve();
+        });
+      }
+
+      async function preloadAll() {
+        await loadFrame(0);
+
+        let cursor = 1;
+        async function worker() {
+          while (cursor < FRAME_COUNT) {
+            const idx = cursor++;
+            await loadFrame(idx);
+          }
+        }
+
+        const workers = [];
+        for (let i = 0; i < CONCURRENCY; i++) {
+          workers.push(worker());
+        }
+        await Promise.all(workers);
+      }
+
+      function render(now) {
+        const dt = Math.min(0.1, (now - lastTimestamp) / 1000);
+        lastTimestamp = now;
+
+        const prevProgress = currentProgress;
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) < 0.00005) {
+          currentProgress = targetProgress;
+        } else {
+          currentProgress += diff * (1 - Math.exp(-DAMPING * dt));
+        }
+
+        const desiredIndex = Math.round(currentProgress * (FRAME_COUNT - 1));
+        const frameToDraw = findNearestLoaded(desiredIndex);
+
+        if (frameToDraw !== -1 && frameToDraw !== lastDrawnIndex) {
+          drawFrame(frameToDraw);
+          lastDrawnIndex = frameToDraw;
+        }
+
+        if (currentProgress !== prevProgress) {
+          updateFloatingBadges(currentProgress);
+        }
+        requestAnimationFrame(render);
+      }
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          targetProgress = getScrollProgress();
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        targetProgress = getScrollProgress();
+        const desiredIndex = Math.round(currentProgress * (FRAME_COUNT - 1));
+        const frameToDraw = findNearestLoaded(desiredIndex);
+        if (frameToDraw !== -1) {
+          drawFrame(frameToDraw);
+          lastDrawnIndex = frameToDraw;
+        }
+      });
+
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      resizeCanvas();
+      targetProgress = getScrollProgress();
+      currentProgress = targetProgress;
+      updateFloatingBadges(currentProgress);
+      preloadAll();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
